@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { TodosService } from '../services/todos';
+import { Todo } from '../model/todo.type';
+import { catchError } from 'rxjs';
 
 @Component({
   imports: [],
@@ -6,4 +9,21 @@ import { Component } from '@angular/core';
   styleUrl: './todos.scss',
   templateUrl: './todos.html',
 })
-export class Todos {}
+export class Todos implements OnInit{
+  todoService = inject(TodosService);
+  todoItems = signal<Array<Todo>>([]);
+
+  ngOnInit(): void {
+    this.todoService
+      .getTodosFromApi()
+      .pipe(
+        catchError((err) => {
+          console.log(err);
+          throw err;
+        })  
+      )
+      .subscribe((todos)=>{
+        this.todoItems.set(todos);
+      });
+  }
+}
