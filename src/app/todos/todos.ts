@@ -2,9 +2,10 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { TodosService } from '../services/todos';
 import { Todo } from '../model/todo.type';
 import { catchError } from 'rxjs';
+import { TodoItem } from '../components/todo-item/todo-item';
 
 @Component({
-  imports: [],
+  imports: [TodoItem],
   selector: 'app-todos',
   styleUrl: './todos.scss',
   templateUrl: './todos.html',
@@ -25,5 +26,19 @@ export class Todos implements OnInit{
       .subscribe((todos)=>{
         this.todoItems.set(todos);
       });
+  }
+
+  updateTodoItem(todoItem: Todo) {
+    this.todoItems.update((todos) => {
+      return todos.map(todo => {
+        if (todo.id === todoItem.id){
+          return{
+            ...todo,
+            completed: !todo.completed
+          }
+        }
+        return todo;
+      })
+    })
   }
 }
