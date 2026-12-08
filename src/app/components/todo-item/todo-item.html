@@ -5,5 +5,5 @@
         [checked]="todo().completed"
         (change)="this.todoClicked()"
         />
-    <label for="todo-{{ todo().id }}">{{ todo().title }}</label>
+    <label for="todo-{{ todo().id }}">{{ todo().title | titlecase }}</label>
 </li>

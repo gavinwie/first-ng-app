@@ -3,9 +3,11 @@ import { TodosService } from '../services/todos';
 import { Todo } from '../model/todo.type';
 import { catchError } from 'rxjs';
 import { TodoItem } from '../components/todo-item/todo-item';
+import { FormsModule } from '@angular/forms';
+import { FilterTodosPipe } from '../pipes/filter-todos-pipe';
 
 @Component({
-  imports: [TodoItem],
+  imports: [TodoItem, FormsModule, FilterTodosPipe],
   selector: 'app-todos',
   styleUrl: './todos.scss',
   templateUrl: './todos.html',
@@ -13,6 +15,7 @@ import { TodoItem } from '../components/todo-item/todo-item';
 export class Todos implements OnInit{
   todoService = inject(TodosService);
   todoItems = signal<Array<Todo>>([]);
+  searchTerm = signal('');
 
   ngOnInit(): void {
     this.todoService
